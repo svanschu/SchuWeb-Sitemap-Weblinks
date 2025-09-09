@@ -2,6 +2,22 @@
     <changelog>
         <element>schuweb_sitemap_weblinks</element>
         <type>component</type>
+        <version>5.2.2</version>
+        <fix>
+            <item>add multi language support</item>
+        </fix>
+        <addition>
+        </addition>
+        <change>
+        </change>
+        <remove>
+        </remove>
+        <note>
+        </note>
+    </changelog>
+    <changelog>
+        <element>schuweb_sitemap_weblinks</element>
+        <type>component</type>
         <version>5.2.1</version>
         <fix>
             <item>fix deprecated getDbo()</item>
