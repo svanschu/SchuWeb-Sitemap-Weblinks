@@ -200,7 +200,9 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
             self::getCategoryTree($sitemap, $parent->subnodes->$id, $params, $cat);
         }
 
-        if ($params['include_links']) {
+        // Weblinks point to other sites or to a redirect (click counter), and a sitemap may only
+        // contain URLs of this site which don't redirect. So the XML sitemap only lists the categories.
+        if ($params['include_links'] && !$sitemap->isXmlsitemap()) {
             /** @var DatabaseDriver $db */
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 
