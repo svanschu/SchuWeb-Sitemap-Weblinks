@@ -99,6 +99,11 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
         if ($sitemap->isImagesitemap())
             return null;
 
+        // Weblinks before 4 (Joomla 3) has no namespaced classes
+        if (!class_exists(RouteHelper::class)) {
+            return null;
+        }
+
         $link_query = parse_url($parent->link);
         parse_str(html_entity_decode($link_query['query']), $link_vars);
         $view = ArrayHelper::getValue($link_vars, 'view', 0);
