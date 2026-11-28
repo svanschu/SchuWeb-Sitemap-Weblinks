@@ -143,7 +143,19 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
         $params['link_priority']   = $priority;
         $params['link_changefreq'] = $changefreq;
 
-        $categories = Factory::getApplication()->bootComponent("weblinks")->getCategory(["countItems" => false, "catid" => rand()]);
+        // The XML sitemap is public: only public view levels, independent of the user
+        // who creates the file (e.g. an admin in the backend)
+        $user = Factory::getApplication()->getIdentity();
+        if ($sitemap->isXmlsitemap() || is_null($user)) {
+            $params['groups'] = [1, 5];
+        } else {
+            $params['groups'] = array_map('intval', $user->getAuthorisedViewLevels());
+        }
+        $params['language_filter'] = $sitemap->isLanguageFilter();
+        $params['language']        = Factory::getApplication()->getLanguage()->getTag();
+
+        // Access is checked below with the view levels of the sitemap, not of the current user
+        $categories = Factory::getApplication()->bootComponent("weblinks")->getCategory(["countItems" => false, "catid" => rand(), "access" => false]);
         $category   = $categories->get($catid ?: 'root', true);
 
         $weblinks_params = ComponentHelper::getParams('com_weblinks');
@@ -158,6 +170,10 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
         $children = $category->getChildren();
 
         foreach ($children as $cat) {
+            if (!in_array((int) $cat->access, $params['groups'])) {
+                continue;
+            }
+
             $node             = new \stdclass;
             $node->id         = $parent->id;
             $id               = $node->uid = $parent->uid . 'c' . $cat->id;
@@ -206,6 +222,7 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
                 ->order($db->escape('ordering') . ' ' . $db->escape('ASC'))
                 ->where($db->qn('catid') . ' = ' . $db->q($category->id))
                 ->where($db->qn('state') . ' = 1')
+                ->whereIn($db->qn('access'), $params['groups'])
                 ->extendWhere(
                     'AND',
                     [
@@ -223,6 +240,10 @@ class Weblinks extends CMSPlugin implements SubscriberInterface
                     'OR'
                 )
                 ->bind([':nowDate1', ':nowDate2'], $now, ParameterType::STRING);
+
+            if ($params['language_filter']) {
+                $query->whereIn($db->qn('language'), [$params['language'], '*'], ParameterType::STRING);
+            }
 
             if ($sitemap->isNewssitemap()) {
                 $query->where($db->qn('created') . ' > DATE_ADD(CURRENT_TIMESTAMP, INTERVAL -2 DAY)');
