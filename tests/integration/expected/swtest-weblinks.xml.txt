@@ -1,0 +1,2 @@
+{BASE}/index.php/sw-weblinks-menu | changefreq=weekly | priority=0.5
+{BASE}/index.php/sw-weblinks-menu/9101-sw-wl-public | changefreq=weekly | priority=0.5

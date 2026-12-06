@@ -1,0 +1,8 @@
+# SW Test Weblinks
+SW Weblinks -> /index.php/sw-weblinks-menu
+  SW WL Public -> /index.php/sw-weblinks-menu/9101-sw-wl-public
+    SW Link Public -> /index.php/sw-weblinks-menu?task=weblink.go&id=9100
+    SW Link Registered -> /index.php/sw-weblinks-menu?task=weblink.go&id=9101
+  SW WL Registered -> /index.php/sw-weblinks-menu/9102-sw-wl-registered
+    SW WL Child -> /index.php/sw-weblinks-menu/9102-sw-wl-registered/9104-sw-wl-child
+    SW Link In Reg Cat -> /index.php/sw-weblinks-menu?task=weblink.go&id=9105

@@ -1,0 +1,4 @@
+# SW Test Weblinks
+SW Weblinks -> /index.php/sw-weblinks-menu
+  SW WL Public -> /index.php/sw-weblinks-menu/9101-sw-wl-public
+    SW Link Public -> /index.php/sw-weblinks-menu?task=weblink.go&id=9100
