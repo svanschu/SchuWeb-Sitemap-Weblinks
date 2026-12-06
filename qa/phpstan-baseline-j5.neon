@@ -1,0 +1,19 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method SchuWeb\\Plugin\\SchuWeb_Sitemap\\Weblinks\\Extension\\Weblinks\:\:onGetTree\(\) with return type void returns null but should not return anything\.$#'
+			identifier: return.void
+			count: 3
+			path: ../src/weblinks/src/Extension/Weblinks.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(MenuItemPrepareEvent  Event object\)\: Unexpected token "Event", expected variable at offset 168 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: ../src/weblinks/src/Extension/Weblinks.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(TreePrepareEvent  Event object\)\: Unexpected token "Event", expected variable at offset 84 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: ../src/weblinks/src/Extension/Weblinks.php

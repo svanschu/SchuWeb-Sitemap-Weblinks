@@ -1,0 +1,6 @@
+# PHPStan for this plugin: run ../SchuWeb-Sitemap/dev/qa.sh phpstan (it adds the core's shared settings).
+# The component's code is only scanned, from a Joomla tree that has it installed (EXT_PATH, see dev/qa.sh).
+parameters:
+    scanDirectories:
+        - %env.EXT_PATH%/administrator/components/com_weblinks
+        - %env.EXT_PATH%/components/com_weblinks

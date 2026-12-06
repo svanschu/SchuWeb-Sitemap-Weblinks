@@ -9,6 +9,8 @@ All of that applies here.
 ## Layout
 
 - `src/weblinks/`: the plugin (manifest `weblinks.xml`, `services/provider.php`, `src/Extension/`, `language/`)
+- `qa/`: PHPStan config (`phpstan.neon`: folders of the component to scan) and baselines; run the static checks with
+  `../SchuWeb-Sitemap/dev/qa.sh`, all release checks with `../SchuWeb-Sitemap/dev/release-check.sh X.Y.Z`
 - `builder.xml`: Phing build, run with `../SchuWeb-Sitemap/dev/build.sh X.Y.Z` (Phing 3 in a container)
 - `update.xml` / `changelog.xml`: update and changelog feeds (released from `main`)
 - Dev symlinks into the Joomla containers: created by `../SchuWeb-Sitemap/dev/setup-dev-container.sh` (links all plugin repos)
