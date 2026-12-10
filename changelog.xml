@@ -2,6 +2,26 @@
     <changelog>
         <element>schuweb_sitemap_weblinks</element>
         <type>component</type>
+        <version>5.2.3</version>
+        <fix>
+            <item>fix non-public weblinks and categories listed in the sitemap (security)</item>
+            <item>fix sitemap failing with Weblinks before version 4</item>
+        </fix>
+        <addition>
+            <item>add Joomla 6 support</item>
+        </addition>
+        <change>
+            <item>single weblinks are no longer listed in the XML sitemap (they point to other sites), only in the HTML sitemap</item>
+        </change>
+        <remove>
+        </remove>
+        <note>
+            <item>requires PHP 8.1 or newer</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>schuweb_sitemap_weblinks</element>
+        <type>component</type>
         <version>5.2.2</version>
         <fix>
             <item>add multi language support</item>
